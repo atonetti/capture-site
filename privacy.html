@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capture Privacy Policy</title>
+  <meta name="description" content="What Capture does with Google user data.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Capture Privacy Policy</h1>
+  <p class="muted">Effective October 12, 2026</p>
+
+  <h2>Who this covers</h2>
+  <p>Capture is a personal tool used only by its owner, the holder of the GitHub account <a href="https://github.com/atonetti">atonetti</a>. This policy describes what Capture does with Google user data from the owner's own Google account. Capture does not collect data from anyone else.</p>
+
+  <h2>What Capture accesses</h2>
+  <p>Capture asks Google for one permission: read-only access to Gmail (the <code>gmail.readonly</code> scope). With it, Capture reads:</p>
+  <ul>
+    <li>the account's email address, to find mail sent from and to that address;</li>
+    <li>emails in the Sent folder that were sent to the same address with "capture" in the subject: their links, subject, and sent date.</li>
+  </ul>
+  <p>Capture does not send, change, label, or delete email, and it does not read other email.</p>
+
+  <h2>How Capture uses it</h2>
+  <p>For each link, Capture loads the linked web page and asks Anthropic's Claude API to write a title, a short summary, and tags for it. Only the page's text goes to Anthropic. The email itself is never sent to Anthropic.</p>
+
+  <h2>What Capture stores</h2>
+  <ul>
+    <li>In the owner's Supabase database: each link, the linked page's text, the generated title, summary, and tags, and the sent date of the email it came from.</li>
+    <li>The IDs of emails already handled, so each email is read only once.</li>
+    <li>When processing fails, an error message, which can include an email's subject, in the database and in a log on the owner's computer.</li>
+    <li>The Gmail sign-in token, kept on the owner's computer in a file only the owner's account can read.</li>
+  </ul>
+
+  <h2>Sharing</h2>
+  <p>Capture does not sell Google user data, use it for advertising, or share it with anyone. The only other parties involved are the services Capture needs to do the work above: Anthropic, which receives the text of linked pages to summarize; Supabase, which hosts the owner's database; and the websites the links point to, which receive an ordinary request for the page. Capture does not use Gmail data to train AI models.</p>
+
+  <h2>Google API Services User Data Policy</h2>
+  <p>Capture's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Keeping and deleting data</h2>
+  <p>Stored data stays until the owner deletes it in Capture's dashboard. Gmail access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, after which Capture can no longer read Gmail.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If Capture's use of Google data changes, this page will be updated and its effective date changed. Questions: open an issue at <a href="https://github.com/atonetti/capture-site/issues">github.com/atonetti/capture-site</a>.</p>
+
+  <footer><a href="index.html">Capture home</a></footer>
+</body>
+</html>
